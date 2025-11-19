@@ -12,13 +12,16 @@
     </div>
 
     <div class="tab-content">
-      <slot name="item" :data="items[selectedIndex]"></slot>
+      <slot
+        name="item"
+        :data="items[selectedIndex]"
+      ></slot>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed } from "vue";
 
 interface TabItem {
   title: string;
@@ -38,12 +41,12 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const emit = defineEmits<{
-  'update:selectedIndex': [value: number];
+  "update:selectedIndex": [value: number];
 }>();
 
 const selectedIndex = computed({
   get: () => props.selectedIndex,
-  set: (value: number) => emit('update:selectedIndex', value),
+  set: (value: number) => emit("update:selectedIndex", value),
 });
 </script>
 
