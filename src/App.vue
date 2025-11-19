@@ -1,30 +1,42 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <div>
-    <a href="https://vitejs.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
-  </div>
-  <HelloWorld msg="Vite + Vue" />
+  <q-layout view="lHh Lpr lFf">
+    <q-page-container>
+      <q-page class="flex flex-center column q-gutter-md">
+        <div class="text-h4">Sistema de Condomínios</div>
+
+        <q-btn
+          color="secondary"
+          label="Gerenciar Condomínio 10 (Solaris)"
+          @click="abrirGestao(10)"
+          icon="apartment"
+        />
+
+        <q-btn
+          color="secondary"
+          label="Gerenciar Condomínio 20 (Vila Nova)"
+          @click="abrirGestao(20)"
+          icon="apartment"
+        />
+
+        <MoradoresPopup
+          :visible="isPopupOpen"
+          :condominio-id="selectedCondominioId"
+          @close="isPopupOpen = false"
+        />
+      </q-page>
+    </q-page-container>
+  </q-layout>
 </template>
 
-<style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
-</style>
+<script setup lang="ts">
+import { ref } from "vue";
+import MoradoresPopup from "./components/MoradoresPopup.vue";
+import 'devextreme/dist/css/dx.light.css';
+const isPopupOpen = ref(false);
+const selectedCondominioId = ref<number | null>(null);
+
+const abrirGestao = (id: number) => {
+  selectedCondominioId.value = id;
+  isPopupOpen.value = true;
+};
+</script>
