@@ -2,35 +2,28 @@
   <div>
     <h2>Exemplo de Estudo: TabPanel com Vue.js</h2>
     <p>
-      Este exemplo demonstra o uso de abas (tabs) em Vue.js sem bibliotecas
-      externas, usando v-for e v-show para alternar entre componentes.
+      Este exemplo demonstra o uso de abas (tabs) em Vue.js usando um componente
+      customizado com slots para renderizar o conteúdo.
     </p>
 
-    <div class="tabs">
-      <button
-        v-for="(tab, index) in tabs"
-        :key="index"
-        :class="{ active: selectedTabIndex === index }"
-        @click="selectedTabIndex = index"
-      >
-        <i :class="tab.icon"></i> {{ tab.title }}
-      </button>
-    </div>
-
-    <div class="tab-content">
-      <component
-        :is="tabs[selectedTabIndex].component"
-        v-on="tabs[selectedTabIndex].on || {}"
-        v-bind="
-          tabs[selectedTabIndex].ref ? { ref: tabs[selectedTabIndex].ref } : {}
-        "
-      />
-    </div>
+    <CustomTabPanel
+      :items="tabs"
+      v-model:selected-index="selectedTabIndex"
+    >
+      <template #item="{ data }">
+        <component
+          :is="data.component"
+          v-on="data.on || {}"
+          v-bind="data.ref ? { ref: data.ref } : {}"
+        />
+      </template>
+    </CustomTabPanel>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, ref as vueRef } from "vue";
+import CustomTabPanel from "./CustomTabPanel.vue";
 
 // Componentes de exemplo (simplificados para estudo)
 import TradeFormExample from "./TradeFormExample.vue";
@@ -79,37 +72,6 @@ function handleClone(cloneData: any) {
 </script>
 
 <style scoped>
-.tabs {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-.tabs button {
-  background: none;
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer;
-  font-size: 16px;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.3s;
-}
-
-.tabs button.active {
-  border-bottom-color: #007bff;
-  color: #007bff;
-}
-
-.tabs button:hover {
-  background-color: #f8f9fa;
-}
-
-.tab-content {
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
 h2 {
   text-align: center;
   margin-bottom: 20px;
