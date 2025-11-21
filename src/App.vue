@@ -1,30 +1,37 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <div>
-    <a href="https://vitejs.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="app-layout">
+    <header class="app-header q-pa-md">
+      <div class="row justify-between items-center">
+        <h1 class="text-h5 q-my-none">Medical App</h1>
+        
+        <DxButton
+          :icon="themeStore.isDark ? 'moon' : 'sun'"
+          :text="themeStore.isDark ? 'Modo Escuro' : 'Modo Claro'"
+          styling-mode="outlined"
+          @click="themeStore.toggleTheme"
+        />
+      </div>
+    </header>
+
+    <main>
+      <PatientList />
+    </main>
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
+<script setup lang="ts">
+import { DxButton } from "devextreme-vue/button";
+import PatientList from "./views/PatientList.vue";
+import { useThemeStore } from "./stores/themeStore";
+
+// Instancia a store
+const themeStore = useThemeStore();
+</script>
+
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.app-header {
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
+/* Ajuste de borda para dark mode via CSS nativo ou classe dinâmica */
 </style>
